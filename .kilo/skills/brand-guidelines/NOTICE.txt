@@ -1,3 +1,0 @@
-OpenDesign 由来の skill（Apache-2.0）。
-本ディレクトリの LICENSE.txt は LICENSES/open-design-Apache-2.0.txt と同一。
-リポジトリ全体の帰属: .kilo/skills/ATTRIBUTION.md
