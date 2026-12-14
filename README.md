@@ -1,16 +1,16 @@
 # wawoo-skills
 
-[English](README.md) · [日本語](README.ja.md) · **Guides:** [English](docs/GUIDES.md) · [日本語](docs/GUIDES.ja.md) · [简体中文](docs/GUIDES.zh-CN.md) · [한국어](docs/GUIDES.ko.md)
+[English](README.md) · [日本語](README.ja.md)
 
 **Your agent has the skills. It just doesn't use them.**
 
 > **Invocation by design.** A generic kit of reusable **skills / agents / workflows / MCP servers** for AI coding agents — so the same request takes the same steps, every time.
 
-**New here?** [Product overview & inventory (4 languages)](docs/PRODUCT-OVERVIEW.md) — pains, FAQ, 112-skill map, workflow cheat sheet. Machine list: `.kilo/CAPABILITIES.md`.
+**New here?** Start with [`docs/USAGE.md`](docs/USAGE.md). Machine list: `.kilo/CAPABILITIES.md`.
 
 ## Make AI agent work repeatable
 
-wawoo-skills is an open-source kit for **AI coding agents** (Cursor, Kilo, OpenCode/Paseo): **112 skills**, **23 agents**, **20 workflows**, plus an **MCP** (Model Context Protocol) server. It routes each request into a workflow so review, tests, and evidence gates are not skipped.
+wawoo-skills is an open-source kit for **AI coding agents** (Cursor, Kilo, OpenCode/Paseo): **97 skills**, **22 agents**, **15 workflows**, plus an **MCP** (Model Context Protocol) server. It routes each request into a workflow so review, tests, and evidence gates are not skipped.
 
 Same bug fix on Tuesday and Thursday should follow the **same steps** — not two different improvisations.
 
@@ -26,7 +26,7 @@ Skills in the repo are useless if the agent never opens them. wawoo-skills **des
 A **stdlib-only Python** server exposing `workflow_get`, `skill_get`, memory, and safety tools to the IDE. No extra pip install.
 
 ### Which clients are supported?
-**Kilo, Cursor, OpenCode** (and Paseo with OpenCode). See [CLIENT-INTEGRATION-GUIDE.md](docs/CLIENT-INTEGRATION-GUIDE.md).
+**Kilo, Cursor, OpenCode** (and Paseo with OpenCode). See [`docs/USAGE.md`](docs/USAGE.md).
 
 > Japanese version: [README.ja.md](https://github.com/parkwoo/wawoo-agent-skills/blob/master/README.ja.md)
 
@@ -41,7 +41,7 @@ wawoo-skills addresses this "**the capability exists but is never invoked**" pro
 | **Contract** (`AGENTS.md`, Cursor rules) | Fix what to read first and what may not be skipped |
 | **Workflows** (`.kilo/commands`) | Process entry points. State which skills to use, in what order |
 | **Catalog / MCP** | Never pass every skill at once; select candidates → fetch only what you need (progressive disclosure) |
-| **Intent routing** | Select the workflow with `interpret_intent`, learn triggers, gate tool permissions ([docs/INTENT-ROUTING.md](docs/INTENT-ROUTING.md)) |
+| **Intent routing** | Select the workflow with `interpret_intent`, learn triggers, gate tool permissions (see `AGENTS.md` §4) |
 | **Gates** | Approval, evidence, observed failure. Never call it "done" on inference alone |
 
 It lays **rails of reproducible steps and tool calls** — it does not take away the agent's creativity.
@@ -115,7 +115,7 @@ The kit's **MCP server and maintenance scripts run on Python 3 (standard library
 - Catalog (generated) — **counts live here** (source of truth): `.kilo/CAPABILITIES.md`
 - Readiness (external prerequisites): `scripts/readiness.json`
 - Invocation & context design: `docs/USAGE.md`
-- Intent routing (public): `docs/INTENT-ROUTING.md`
+- Intent routing: `AGENTS.md` §4
 
 ## Quick start
 
@@ -134,14 +134,13 @@ The kit's **MCP server and maintenance scripts run on Python 3 (standard library
 ### Cursor
 1. Open this directory (it reads `AGENTS.md` and `.cursor/rules`)
 2. Enable `wawoo-skills` in **Settings → MCP** (`.cursor/mcp.json`)
-3. Use MCP `interpret_intent` (entry selection) → `workflow_get` / `skill_get`, etc. ([INTENT-ROUTING.md](docs/INTENT-ROUTING.md))
+3. Use MCP `interpret_intent` (entry selection) → `workflow_get` / `skill_get`, etc. (see `AGENTS.md` §4)
 - **No slash command / agent support.** Open `@.kilo/commands/<name>.md` and apply the steps.
 - Details: `docs/USAGE.md`
 
 ### MCP
 ```bash
 python3 mcp/server.py        # stdio (the client usually launches it)
-python3 scripts/e2e_flows.py   # public smoke (contract/E2E)
 ```
 
 ## Maintenance
@@ -149,7 +148,6 @@ python3 scripts/e2e_flows.py   # public smoke (contract/E2E)
 ```bash
 python3 scripts/validate_assets.py   # asset validation (name=dir, refs, dup, JSON)
 python3 scripts/gen_capabilities.py  # regenerate the catalog (do not hand-edit)
-python3 scripts/e2e_flows.py           # MCP contract smoke
 ```
 
 ## Directory
@@ -159,7 +157,7 @@ python3 scripts/e2e_flows.py           # MCP contract smoke
 .cursor/{rules,mcp.json}
 mcp/{server.py,intent_*.py,README.md}
 scripts/{gen_capabilities.py,validate_assets.py,readiness.json,…}
-docs/{USAGE.md,INTENT-ROUTING.md,VERSIONING.md,memory,plans}
+docs/{USAGE.md,memory,plans}
 LICENSES/
 AGENTS.md
 kilo.json
@@ -201,4 +199,4 @@ This repository mixes **what we wrote** with **what others published**.
 
 - Current: **0.8.0** (`VERSION`)
 - Change history: `CHANGELOG.md` (**a Japanese project record**, per the language policy in `AGENTS.md` §1)
-- Versioning and release steps: `docs/VERSIONING.md`
+- Versioning and release steps: `AGENTS.md` §10

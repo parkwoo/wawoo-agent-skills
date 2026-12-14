@@ -1,16 +1,16 @@
 # wawoo-skills
 
-[English](README.md) · [日本語](README.ja.md) · **ガイド:** [English](docs/GUIDES.md) · [日本語](docs/GUIDES.ja.md) · [简体中文](docs/GUIDES.zh-CN.md) · [한국어](docs/GUIDES.ko.md)
+[English](README.md) · [日本語](README.ja.md)
 
 **エージェントは能力を持っている。ただ、使っていないだけだ。**
 
 > **Invocation by design（呼び出しを設計する）** — AI コーディングエージェント向けの**再利用可能な skills／agents／workflows／MCP サーバ**の汎用キット。同じ依頼は、毎回同じ手順で。
 
-**はじめて読むなら：** [製品概要（4 言語）](docs/PRODUCT-OVERVIEW.ja.md) — 痛点・FAQ・skill 112 の地図。全件は `.kilo/CAPABILITIES.md`。
+**はじめて読むなら：** [`docs/USAGE.ja.md`](docs/USAGE.ja.md) から。全件は `.kilo/CAPABILITIES.md`。
 
 ## AI エージェントの仕事を「毎回同じ品質」に
 
-wawoo-skills は **AI コーディングエージェント**（Cursor・Kilo・OpenCode/Paseo）向けのオープンソースキットです。**skill 112**・**agent 23**・**workflow 20** と **MCP**（Model Context Protocol）サーバで、依頼を workflow に乗せ、レビュー・テスト・証拠ゲートを飛ばしにくくします。
+wawoo-skills は **AI コーディングエージェント**（Cursor・Kilo・OpenCode/Paseo）向けのオープンソースキットです。**skill 97**・**agent 22**・**workflow 15** と **MCP**（Model Context Protocol）サーバで、依頼を workflow に乗せ、レビュー・テスト・証拠ゲートを飛ばしにくくします。
 
 火曜と木曜の同じバグ修正が、**別ルートの即興**にならないようにするためのキットです。
 
@@ -26,7 +26,7 @@ wawoo-skills は **AI コーディングエージェント**（Cursor・Kilo・O
 **Python 3 標準ライブラリのみ**の小さなサーバで、`workflow_get`・`skill_get`・memory・安全系を IDE から呼びます。追加 pip は不要です。
 
 ### 対応クライアントは？
-**Kilo・Cursor・OpenCode**（Paseo は OpenCode 経由）。手順は [CLIENT-INTEGRATION-GUIDE.ja.md](docs/CLIENT-INTEGRATION-GUIDE.ja.md)。
+**Kilo・Cursor・OpenCode**（Paseo は OpenCode 経由）。手順は [`docs/USAGE.ja.md`](docs/USAGE.ja.md)。
 
 ## なぜこのキットか
 
@@ -39,7 +39,7 @@ wawoo-skills は、この「**能力はあるのに呼ばれない**」問題に
 | **契約**（`AGENTS.md`・Cursor rules） | 何を先に読み、何を勝手に省略しないかを固定 |
 | **ワークフロー**（`.kilo/commands`） | プロセスの入口。どの skill をどの順で使うかを明示 |
 | **カタログ／MCP** | 全 skill を一度に渡さず、候補選定→必要分だけ取得（段階的開示） |
-| **意図ルーティング** | `interpret_intent` で workflow 選定・学習 trigger・ツール権限ゲート（[docs/INTENT-ROUTING.ja.md](docs/INTENT-ROUTING.ja.md)） |
+| **意図ルーティング** | `interpret_intent` で workflow 選定・学習 trigger・ツール権限ゲート（`AGENTS.md` §4） |
 | **ゲート** | 承認・証拠・失敗観察。推測だけで「完了」にしない |
 
 エージェントの創造性を奪うのではなく、**再現可能な手順とツール呼び出し**のレールを敷くためのキットです。
@@ -53,7 +53,7 @@ wawoo-skills は、この「**能力はあるのに呼ばれない**」問題に
 - **ゲート** — 承認（Gₐ）・証拠（Gₑ）・失敗観察（Gₒ）。推測だけで「完了」にしない。
 - **段階的開示** — カタログ → 候補 → 必要な skill だけ開く（コンテキスト予算）。
 - **記憶** — `memory_recall` / `memory_save`（秘密は拒否）。**クライアント設定**（`WAWOO_MEMORY_READONLY`・Kilo/Cursor/OpenCode）: [`docs/USAGE.ja.md` §5.1](docs/USAGE.ja.md#51-記憶memory想起保存とクライアント別の設定)。
-- **文案・市場・長文** — `/writing`・`/market-plan` の読み順: [`docs/COPY-MARKETING-GUIDE.ja.md`](docs/COPY-MARKETING-GUIDE.ja.md)。
+- **文案・市場・長文** — `/writing`・`/market-plan` の読み順は内部ドキュメントを参照。
 
 ## 何が変わるか（2 分）
 
@@ -114,7 +114,7 @@ wawoo-skills は、この「**能力はあるのに呼ばれない**」問題に
 - カタログ（自動生成）— **件数はここが正本**：`.kilo/CAPABILITIES.md`
 - Readiness（外部前提）：`scripts/readiness.json`
 - 呼び出し・コンテキスト設計：`docs/USAGE.md`
-- 意図ルーティング（対外）：`docs/INTENT-ROUTING.md`
+- 意図ルーティング：`AGENTS.md` §4
 
 ## クイックスタート
 
@@ -133,13 +133,13 @@ wawoo-skills は、この「**能力はあるのに呼ばれない**」問題に
 ### Cursor
 1. このディレクトリを開く（`AGENTS.md` と `.cursor/rules` を読む）
 2. **Settings → MCP** で `wawoo-skills` を有効化（`.cursor/mcp.json`）
-3. MCP で `interpret_intent`（入口選定）→ `workflow_get`／`skill_get` 等（[INTENT-ROUTING.ja.md](docs/INTENT-ROUTING.ja.md)）
+3. MCP で `interpret_intent`（入口選定）→ `workflow_get`／`skill_get` 等（`AGENTS.md` §4）
 
-**モノレポ（例: ワークスペースが `/home/git` で wawoo-skills はサブディレクトリ）**  
+**モノレポ（例: ワークスペース直下にサブディレクトリとして配置）**  
 ワークスペース直下に MCP を置く:
 
 ```bash
-python3 /path/to/wawoo-skills/scripts/install_cursor_workspace.py --workspace /home/git
+python3 /path/to/wawoo-skills/scripts/install_cursor_workspace.py --workspace /path/to/workspace
 ```
 
 その後 **Reload Window** → MCP で `wawoo-skills` を Enabled。
@@ -149,7 +149,6 @@ python3 /path/to/wawoo-skills/scripts/install_cursor_workspace.py --workspace /h
 ### MCP
 ```bash
 python3 mcp/server.py        # stdio（通常はクライアントが起動）
-python3 scripts/e2e_flows.py   # 公開スモーク（契約/E2E）
 ```
 
 ## 保守
@@ -157,7 +156,6 @@ python3 scripts/e2e_flows.py   # 公開スモーク（契約/E2E）
 ```bash
 python3 scripts/validate_assets.py   # 資産検証（name=dir・参照・重複・JSON）
 python3 scripts/gen_capabilities.py  # カタログ再生成（手編集しない）
-python3 scripts/e2e_flows.py           # MCP 契約スモーク
 ```
 
 ## ディレクトリ
@@ -167,7 +165,7 @@ python3 scripts/e2e_flows.py           # MCP 契約スモーク
 .cursor/{rules,mcp.json}
 mcp/{server.py,intent_*.py,test_*.py,README.md}
 scripts/{gen_capabilities.py,validate_assets.py,readiness.json,…}
-docs/{USAGE.md,INTENT-ROUTING.md,VERSIONING.md,memory,plans}
+docs/{USAGE.md,memory,plans}
 LICENSES/
 AGENTS.md
 kilo.json
@@ -208,4 +206,4 @@ kilo.json
 
 - 現在：**0.8.0**（`VERSION`）
 - 変更履歴：`CHANGELOG.md`（**日本語のプロジェクト記録**。言語ポリシーは `AGENTS.md` §1）
-- 版の付け方・リリース手順：`docs/VERSIONING.md`
+- 版の付け方・リリース手順：`AGENTS.md` §10

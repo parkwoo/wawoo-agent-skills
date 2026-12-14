@@ -21,7 +21,5 @@ python3 scripts/plan_active.py docs/plans/ACTIVE.md
 python3 scripts/plan_l2_backlog.py docs/plans/BACKLOG.example.md
 python3 scripts/plan_l3_record.py docs/plans/RETRO.example.md
 python3 scripts/plan_content.py docs/plans/CONTENT.example.md
-python3 scripts/e2e_flows.py   # L0–L3 シミュレーション含む（CI 同様）
-python3 scripts/cli_adapters_mock.py   # Kilo slash と Cursor @file の parity モック
-# 証跡ログ（`internal/scripts/e2e/e2e_with_evidence.sh` → `docs/plans/evidence/`）は内部・メンテナのみ
+# Evidence logs are internal; keep them out of the public tree.
 ```

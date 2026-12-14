@@ -23,7 +23,7 @@ replay: safe
 2. **Memory (entry, brief)**: only when the request touches existing constraints, use `memory_recall` or `docs/memory/INDEX.md`.
 3. **Plan**: break the request down and add rows to the ACTIVE table (`id`, `todo`, content, done criteria). If complex, create `docs/plans/<id>.md` with `plan-md` and link it from ACTIVE.
 4. **Execute**: set the top `todo` to `doing`, one at a time. Use `implement` / `engineering-quality` as needed.
-5. **Verify**: relevant tests and lint. For kit changes, run `python3 scripts/validate_assets.py` and `python3 scripts/e2e_flows.py`. After updating ACTIVE, run `python3 scripts/plan_active.py docs/plans/ACTIVE.md` (**Gₑ**: a `done` without evidence fails the CLI).
+5. **Verify**: relevant tests and lint. For kit changes, run `python3 scripts/validate_assets.py`. After updating ACTIVE, run `python3 scripts/plan_active.py docs/plans/ACTIVE.md` (**Gₑ**: a `done` without evidence fails the CLI).
 6. **Complete**: `doing` → `done` with evidence filled in. Set the meta "last updated" to today. Confirm the checks above pass.
 7. **Memory (exit)**: save only **new decisions, constraints, or gotchas** with `memory_save` (task-completion logs go only in ACTIVE).
 8. **Commit / push / deploy**: only when the user **explicitly asks** (not required per task).

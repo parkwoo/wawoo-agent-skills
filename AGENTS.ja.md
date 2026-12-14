@@ -53,7 +53,7 @@ docs/                      … 使い方・意図ルーティング・版管理�
 | **横断の決定・制約** | `docs/memory/` | タスク完了ではなく、再発する知識のみ |
 | **監査（キット資産）** | CI／`validate_assets.py` | エージェントが口頭で「監査した」と言う代わりに実行 |
 
-**セレモニーレベル（L0–L3）**: 上の表（`docs/INTENT-ROUTING.md` の**ルート層** `L0–L3` とは別の軸）。迷ったら **L1＋`/delivery-lite`**。本番・法務・大規模は `/feature-delivery` または L2 へ。
+**セレモニーレベル（L0–L3）**: 上の表。迷ったら **L1＋`/delivery-lite`**。本番・法務・大規模は `/feature-delivery` または L2 へ。
 
 **git commit**: 利用者が依頼したときのみ（タスク `done` と commit は別）。
 
@@ -61,11 +61,11 @@ docs/                      … 使い方・意図ルーティング・版管理�
 
 ## 4. 呼び出しプロトコル（必須）
 
-理論・設計判断: 必須の契約は本ファイル。拡張の設計ノート（Skill／Agent／ワークフローの分担・WARO）は保守者向け（`internal/`・非公開）。
+理論・設計判断: 必須の契約は本ファイル。拡張の設計ノート（Skill／Agent／ワークフローの分担・WARO）は保守者向け（非公開）。
 
 **Kilo 実運用（強制・0 番）**: MCP `wawoo-skills` が接続されている環境では、コード変更・調査・設計・文書生成などの**非自明な依頼では、最初のツール呼び出しを `wawoo-skills_workflow_get`（判断不能なら `wawoo-skills_interpret_intent`）にする**。ネイティブ `skill` ツール（`plan-md` 等）や記憶で代替して作業を始めたら §4 違反として扱い、途中でも `workflow_get` に戻る。接続不能な場合のみネイティブを使い、その旨を報告する。
 
-1. **入口＝Workflow**：通常は **`/delivery-lite`**（セレモニー L1）。大規模・ゲート多めは `/feature-delivery`。Kilo は `/name`、Cursor は `@.kilo/commands/<name>.md`。依頼が曖昧なときは MCP **`interpret_intent`** → `schedule.workflow`（`docs/INTENT-ROUTING.md`）。`interpret_intent` が `needs_scoring` を返したら `scoring` を付けて再呼び出しする。
+1. **入口＝Workflow**：通常は **`/delivery-lite`**（セレモニー L1）。大規模・ゲート多めは `/feature-delivery`。Kilo は `/name`、Cursor は `@.kilo/commands/<name>.md`。依頼が曖昧なときは MCP **`interpret_intent`** → `schedule.workflow`。`interpret_intent` が `needs_scoring` を返したら `scoring` を付けて再呼び出しする。
 2. **候補選定＝カタログ／MCP**：`.kilo/CAPABILITIES.md` または MCP `capabilities`／`skill_search`。**全部読まない**。`interpret_intent` 後は **`mcp_tools_allow` 外のツールを呼ばない**（終了時 `workflow_clear`）。
 3. **手順＝Skill**：Workflow が挙げた skill を**必要分だけ** `skill_get`／`@.kilo/skills/<name>/SKILL.md` で開く。phase があるときは `workflow_get {name, phase:<id>}` で goal／agent／skills／`exit_criteria` を取得し、`implement` を持たない workflow（監査系）では実装に進まず**切替を宣言**する。
 4. **出力＝スキーマ**：Workflow の出力形に従う。ゲート（承認・証拠・失敗観察）を飛ばさない。
@@ -88,7 +88,7 @@ docs/                      … 使い方・意図ルーティング・版管理�
 - **原則を名指し**：`principle-*` が判断を変えたら、その原則と変えた選択を明記する。
 - **プライバシー / egress**：外部 LLM/API 呼び出しや出力返却の前に `guard_content` → `mask_pii` / `redact_infra`。エラー/ログに内部 IP・ホスト・資格情報・URL を出さない。
 - **サブエージェント委譲の効率**：`Task` で監査等を委譲するときは、必要な skill の要点を**タスク文に内联**し、子に同じ skill を `skill_get` で**再取得させない**。read-only subagent は `read` を行範囲に絞り（≤200 行）、`background_process` を使わない（短命令は shell 1 回）。**指標: 1 委譲チェーンの `skill_get` 重複 0、p95 read < 4KB**。
-- **ローカル検証の担保**：PR／公開の前に `python3 scripts/validate_assets.py` と（該当時）`python3 scripts/e2e_flows.py` を**ローカルで実行し結果を残す**（CI が停止・課金等で使えない場合の代替）。
+- **ローカル検証の担保**：PR／公開の前に `python3 scripts/validate_assets.py` を**ローカルで実行し結果を残す**（CI が停止・課金等で使えない場合の代替）。
 - **ボードはマルチプレイヤー・ビュー**: ボードは committed state ＋ 差分。後発参加者はまず現況を読み、以降は `since` カーソルで差分を取る。投稿は**実質的な更新のみ**（routine な進捗を書かない）。
 - **リプレイ安全性**: 各 command は `replay: safe|unsafe` を宣言する。`unsafe`（不可逆・外部作用: deploy／publish／本番／削除）は `delegate_subtask`（およびステアリング）に `idempotency_key` を渡し、中断後の再試行で副作用を二重化しない。自動再実行は `safe` のみ。
 - **モデル階層**: 機械的なステップは高速・安価なモデル、計画・検証は推論モデルへ。委譲時は `delegate_subtask` に `model_tier: fast|reasoning` を渡す。機械的編集に推論モデルを使わない。
@@ -131,7 +131,6 @@ docs/                      … 使い方・意図ルーティング・版管理�
   - `description` は 1 行・約 160 文字。
   - 社内専用は `publication-boundary` に従い `.kilo/skills` に載せすぎない。
   - 手順の骨格は **Workflow**、skill はフェーズ手順（例: `/writing`・`/research`）。
-  - **Uplift pilot**（MWG 思想の軽量版）: `docs/SKILL-UPLIFT-PILOT.ja.md` · P0 `modern-web-guidance-bridge` · P1.5 `frontend-guides-hub`。
 - カタログ再生成：`python3 scripts/gen_capabilities.py`（**手編集禁止**）。
 - 検証：`python3 scripts/validate_assets.py`（name=dir・参照・重複・JSON・4KB WARN・description 長 WARN）。
 - エージェントとコマンドの参照（`agent:`）を壊さない。
@@ -150,12 +149,12 @@ docs/                      … 使い方・意図ルーティング・版管理�
 ## 10. バージョン管理
 
 - **`VERSION`**（リポジトリ直下）が唯一の正本。**SemVer**（`MAJOR.MINOR.PATCH`）。
-- 変更時は **`CHANGELOG.md`** を更新し、`VERSION` を上げたうえで `./scripts/release_preflight.sh`（または `python3 scripts/sync_readme_version.py`）で README の版表示を揃える。
+- 変更時は **`CHANGELOG.md`** を更新し、`VERSION` を上げたうえで `python3 scripts/sync_readme_version.py`（または `python3 scripts/sync_readme_version.py`）で README の版表示を揃える。
   - 削除・改名・MCP ツールの破壊的変更 = **MAJOR**
   - skill/agent/command の追加・後方互換の追加 = **MINOR**
   - 誤字・文言・内部リファクタ = **PATCH**
 - リリース時は `v<version>` タグを付ける（例 `v0.1.0`）。
-- 詳細：`docs/VERSIONING.md`。
+- 詳細：§10 の表。
 
 ---
 
@@ -165,12 +164,12 @@ docs/                      … 使い方・意図ルーティング・版管理�
 |---|---|
 | 2026-10-25 | 汎用キットとして初版（既存プロジェクトから抽出・一般化） |
 | 2026-10-25 | §3 SSOT（ACTIVE・L0–L3）、既定入口 `/delivery-lite` |
-| 2026-10-26 | §4 `interpret_intent`・ツールゲート・`docs/INTENT-ROUTING.md` |
+| 2026-10-26 | §4 `interpret_intent`・ツールゲート・intent routing |
 | 2026-10-27 | §4 に MCP 先呼びを強制（`workflow_get`／`interpret_intent`）。Kilo の `instructions` は絶対パス必須（相対 `ROUTER.md` は注入されない）と判明し修正 |
 | 2026-10-27 | 全 agent 定義（21）に `## Routing (MCP first)` を追加（subagent でネイティブ `skill` が先行する事象への対応） |
 | 2026-10-27 | 既定 agent `wawoo-auto` を新設（`default_agent` 既定）。`install_global.py` が `ROUTER.md` 生成・`instructions` 絶対パス登録・`default_agent` 設定を冪等に実施 |
 | 2026-10-28 | §4.1「実行衛生・収束ゲート」を追加（セッション分割・workflow 逸脱の明示・失敗の収束・後始末・記憶・トークン衛生・ローカル検証） |
 | 2026-10-28 | 意図ルーティングに **L1 トリガ分類器**を追加（ROUTER 発火語と同一正本・曖昧時は `needs_scoring`）。workflow を **phases** に分解し、`workflow_get {phase}`／`delegate_subtask {phase}` と監査系の `implement` 不在で逸脱を構造的に防止 |
 | 2026-10-28 | ログ分析に基づく改善: §4.1 にサブエージェント委譲の効率（skill 重複排除・read-only read 規律）、read-only subagent へ実行効率節、`security-reviewer` に read-only bash サブセット、`memory_save` 可否を `capabilities` で明示、`self-improve` トリガ語追加、`scripts/kilo_snapshot_gc.sh` |
-| 2026-10-28 | 3 層言語ポリシー（§1）。静的ルーティング trigger を撤去し学習＋上流へ。公開境界を skill＋検査として実装。テストを非公開 `internal/tests/` へ。公開資産を英語化 |
+| 2026-10-28 | 3 層言語ポリシー（§1）。静的ルーティング trigger を撤去し学習＋上流へ。公開境界を skill＋検査として実装。テストを公開ツリー外へ。公開資産を英語化 |
 | 2026-10-29 | 公開面を縮小（設計・工程文書を非公開化）。正本を非公開リポジトリ＋生成した公開リポジトリ（publish allowlist）に分離。文書をコードに同期（レイアウト・更新履歴） |

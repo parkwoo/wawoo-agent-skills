@@ -85,7 +85,7 @@
 
 ### 1.2 ワークフローの構造
 
-**12 のワークフロー一覧は [README「12 のワークフロー」](../README.ja.md) にあります。** ここでは構造だけ説明します — 各ワークフローには:
+**15 のワークフロー一覧は [README「15 のワークフロー」](../README.ja.md) にあります。** ここでは構造だけ説明します — 各ワークフローには:
 
 - **フェーズ（phase）**: 目標 / 担当ロール / 使用するスキル / `exit_criteria`。`workflow_get {name, phase}` で段階ごとに確認できます。
 - **ゲート（gate）**: 承認・証拠・失敗の観察。**レビュー系は読み取り専用**（`implement` フェーズがない）。
@@ -249,7 +249,6 @@ claude mcp add wawoo-skills \
 
 ```bash
 python3 mcp/server.py          # 通常はクライアントが起動
-python3 scripts/e2e_flows.py   # 契約 / E2E スモーク
 ```
 
 よく使うツール: `capabilities`、`skill_search`、`skill_get`、`workflow_get`、`agent_get`、`memory_recall`、`memory_save`。意図ルーティング: `interpret_intent` → `workflow_get` → … → `workflow_clear`。サブタスク: `delegate_subtask`。
@@ -347,7 +346,6 @@ grep -A2 WAWOO_MEMORY_READONLY ~/.cursor/mcp.json
 ```bash
 python3 scripts/validate_assets.py    # 資産の検証（name=dir、参照、重複、JSON）
 python3 scripts/gen_capabilities.py   # 能力一覧を再生成（手動で編集しない）
-python3 scripts/e2e_flows.py          # MCP 契約 / E2E スモーク
 ```
 
 <a id="s7"></a>

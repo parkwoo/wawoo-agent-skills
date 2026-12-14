@@ -2,7 +2,7 @@
 
 This project is **workflow-driven**. Commands own the process and **embed Skills For Real Engineers thinking and solutions into each step**. Because agents may skip skills, the workflow calls them **explicitly**.
 
-**Copy / long-form map (JA)**: `docs/COPY-MARKETING-GUIDE.ja.md` — when to use `/writing`, `/content-delivery-lite`, `/market-plan`, and how `marketing-psychology` / `viral-hooks` fit.
+**Copy / long-form**: `/writing`, `/content-delivery-lite`, `/market-plan`.
 
 ## List (19)
 
@@ -26,9 +26,6 @@ This project is **workflow-driven**. Commands own the process and **embed Skills
 | `/status-report` | Progress / status report | `triage`/`to-tickets` → progress/risk → `plan-md` |
 | `/self-review` | Self-correction | `code-review` → `code-skeptic` → `diagnosing-bugs`/`tdd` → fix → verify → `memory` |
 | `/self-improve` | Self-improvement (PDCA) | `retro` → `pdca-cycle` → `self-review`/`code-simplifier` → `plan-md` → `memory` |
-| `/platform-ops` | co-taro-bz v2 ops (DEC-13 bootstrap, GATE-007, BR-009) | `deployment` → `test-engineering` / `performance-audit`（见 `platform-ops.md`） |
-| `/platform-design-audit` | v2 design completeness & consistency (P0 gaps) | `architecture-decision` → `security-review` → CHECKLIST §5 JSON |
-| `/skill-agent-design-pdca` | Design books + `.kilo` skill/agent/workflow PDCA (≥5 rounds) | `pdca-cycle` → CHECKLIST + `TARO-PLATFORM-SKILL-AGENT-PDCA` §3 → §5 JSON |
 
 ## Gates (required)
 

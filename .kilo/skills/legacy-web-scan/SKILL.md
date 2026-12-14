@@ -8,9 +8,9 @@ license: MIT
 
 ## 手順
 
-1. 対象パスを決める（例: `nextwave-bz` テーマ、`wawoo-tools` フロント）。
+1. 対象パスを決める（例: 対象テーマ、フロントエンドリポジトリ）。
 2. **MWG**: `python3 scripts/mwg_bridge.py legacy-scan <path>` または MCP `mwg_legacy_scan`（要 npx）。
-3. **社内ルール**: `python3 scripts/legacy_web_scan.py <path>` — jQuery/Bootstrap3 等の軽量 grep。
+3. **軽量ルール**: `python3 scripts/legacy_web_scan.py <path>` — jQuery/Bootstrap3 等の軽量 grep。
 4. 結果を **`plan-md`** にまとめ、優先度と **modern-web-guidance-bridge** で拾う guide id をリンク。
 5. 破壊的削除・本番反映は **承認ゲート**。
 

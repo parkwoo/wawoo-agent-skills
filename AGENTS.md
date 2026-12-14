@@ -36,7 +36,7 @@ This repository is a **generic kit** of **reusable skills / agents / workflows /
   cli.json.example         … Cursor CLI example
 mcp/server.py              … capability MCP server (stdio)
 scripts/{gen_capabilities,validate_assets}.py
-docs/                      … USAGE, INTENT-ROUTING, VERSIONING, plans, memory
+docs/                      … USAGE, plans, memory
 ```
 
 ---
@@ -55,7 +55,7 @@ docs/                      … USAGE, INTENT-ROUTING, VERSIONING, plans, memory
 | **Cross-cutting decisions / constraints** | `docs/memory/` | Not for task completion — only recurring knowledge |
 | **Audit (kit assets)** | CI / `validate_assets.py` | Run it instead of saying "I audited" in words |
 
-**Ceremony levels (L0–L3)**: the table above (a different axis from the **route layers** `L0–L3` in `docs/INTENT-ROUTING.md`). When unsure, **L1 + `/delivery-lite`**. Production, legal, and large work go to `/feature-delivery` or L2.
+**Ceremony levels (L0–L3)**: the table above. When unsure, **L1 + `/delivery-lite`**. Production, legal, and large work go to `/feature-delivery` or L2.
 
 **git commit**: only when the user asks (a task being `done` and a commit are separate).
 
@@ -63,11 +63,11 @@ docs/                      … USAGE, INTENT-ROUTING, VERSIONING, plans, memory
 
 ## 4. Invocation protocol (required)
 
-Theory and design decisions: the required contract is in this file; extended design notes (Skill/Agent/Workflow division, WARO) are maintainer-internal (`internal/`, not in public clones).
+Theory and design decisions: the required contract is in this file; extended design notes (Skill/Agent/Workflow division, WARO) are maintainer-internal (not in public clones).
 
 **Kilo practice (mandatory, rule 0)**: In an environment with the MCP `wawoo-skills` connected, for **non-trivial requests** (code change, research, design, document generation), **make the first tool call `wawoo-skills_workflow_get`** (or `wawoo-skills_interpret_intent` if undecidable). If you started work using the native `skill` tool (e.g. `plan-md`) or memory instead, treat it as a §4 violation and return to `workflow_get` even mid-task. Use native tools only when MCP is unavailable, and report that.
 
-1. **Entry = Workflow**: usually **`/delivery-lite`** (ceremony L1). For large, gate-heavy work, `/feature-delivery`. Kilo uses `/name`; Cursor uses `@.kilo/commands/<name>.md`. When the request is ambiguous, use MCP **`interpret_intent`** → `schedule.workflow` (`docs/INTENT-ROUTING.md`). If `interpret_intent` returns `needs_scoring`, re-call it with `scoring`.
+1. **Entry = Workflow**: usually **`/delivery-lite`** (ceremony L1). For large, gate-heavy work, `/feature-delivery`. Kilo uses `/name`; Cursor uses `@.kilo/commands/<name>.md`. When the request is ambiguous, use MCP **`interpret_intent`** → `schedule.workflow`. If `interpret_intent` returns `needs_scoring`, re-call it with `scoring`.
 2. **Candidate selection = catalog / MCP**: `.kilo/CAPABILITIES.md` or MCP `capabilities` / `skill_search`. **Do not read everything.** After `interpret_intent`, **do not call tools outside `mcp_tools_allow`** (`workflow_clear` at the end).
 3. **Steps = Skill**: open only the skills the workflow names, via `skill_get` / `@.kilo/skills/<name>/SKILL.md`. When phases exist, get goal/agent/skills/`exit_criteria` via `workflow_get {name, phase:<id>}`; for a workflow without `implement` (audit-type), do not proceed to implementation — **declare the switch**.
 4. **Output = schema**: follow the workflow's output shape. Do not skip gates (approval, evidence, observed failure).
@@ -92,7 +92,7 @@ These apply to **this kit itself** and to any project adopting the kit's convent
 - **Privacy / egress**: before any external LLM/API call or returning output, run `guard_content` then `mask_pii` / `redact_infra`; never echo internal IPs, hosts, credentials, or URLs in errors/logs.
 - **Subagent delegation efficiency**: when delegating an audit via `Task`, **inline the key points of the needed skills in the task text** and do not let the child re-fetch the same skill with `skill_get`. A read-only subagent restricts `read` to a line range (≤200 lines) and does not use `background_process` (a one-off command is a single shell call). **Metric: 0 duplicate `skill_get` per delegation chain, p95 read < 4KB.**
 - **Delegation ownership & abort**: a delegated subtask is owned by its creating call/phase; foreground aborts with the turn, background outlives it (track + clean up); abort propagates bottom-up; `delegate_subtask` returns an instruction only (the host executes), and the parent verifies the result before continuing.
-- **Local verification**: before a PR / publish, run `python3 scripts/validate_assets.py` and (when applicable) `python3 scripts/e2e_flows.py` **locally and keep the results** (a fallback when CI is unavailable).
+- **Local verification**: before a PR / publish, run `python3 scripts/validate_assets.py` **locally and keep the results** (a fallback when CI is unavailable).
 - **Board as a multiplayer view**: the board is committed state + deltas. A late joiner reads the current view first, then uses `since` cursors for deltas; post only material updates (not routine progress).
 - **Replay safety**: each command declares `replay: safe|unsafe`. For `unsafe` steps (irreversible or external effects: deploy/publish/production/delete), pass an `idempotency_key` to `delegate_subtask` (and steering) so a retry after interruption does not duplicate the effect; re-run only `safe` steps automatically.
 - **Model tiers**: route mechanical steps to a fast/cheap model and planning/verification to a reasoning model; pass `model_tier: fast|reasoning` to `delegate_subtask` when delegating. Do not spend a reasoning model on mechanical edits.
@@ -135,7 +135,6 @@ These apply to **this kit itself** and to any project adopting the kit's convent
   - One-line `description`, ~160 characters.
   - Internal-only skills per `publication-boundary`.
   - Workflows own gates; skills are phase procedures (e.g. `/writing`, `/research`).
-  - **Uplift pilot**: `docs/SKILL-UPLIFT-PILOT.md` · P0 `modern-web-guidance-bridge` · P1.5 `frontend-guides-hub`.
 - Regenerate the catalog: `python3 scripts/gen_capabilities.py` (**do not hand-edit**).
 - Validate: `python3 scripts/validate_assets.py` (name=dir, refs, dup, JSON, 4KB WARN, description length WARN).
 - Do not break agent and command references (`agent:`).
@@ -154,12 +153,12 @@ These apply to **this kit itself** and to any project adopting the kit's convent
 ## 10. Versioning
 
 - **`VERSION`** (repo root) is the single SSOT. **SemVer** (`MAJOR.MINOR.PATCH`).
-- On change, update **`CHANGELOG.md`** and bump `VERSION`, then run `./scripts/release_preflight.sh` (or `python3 scripts/sync_readme_version.py`) so README version lines match.
+- On change, update **`CHANGELOG.md`** and bump `VERSION`, then run `python3 scripts/sync_readme_version.py` (or `python3 scripts/sync_readme_version.py`) so README version lines match.
   - Deletions, renames, breaking MCP tool changes = **MAJOR**
   - Adding skills/agents/commands, backward-compatible additions = **MINOR**
   - Typos, wording, internal refactors = **PATCH**
 - Tag `v<version>` at release (e.g. `v0.1.0`).
-- Details: `docs/VERSIONING.md`.
+- Details: §10 above.
 
 ---
 
@@ -169,12 +168,12 @@ These apply to **this kit itself** and to any project adopting the kit's convent
 |---|---|
 | 2026-10-25 | First version as a generic kit (extracted and generalized from an existing project) |
 | 2026-10-25 | §3 SSOT (ACTIVE, L0–L3), default entry `/delivery-lite` |
-| 2026-10-26 | §4 `interpret_intent`, tool gate, `docs/INTENT-ROUTING.md` |
+| 2026-10-26 | §4 `interpret_intent`, tool gate, intent routing |
 | 2026-10-27 | §4 mandates MCP-first (`workflow_get` / `interpret_intent`). Fixed: Kilo `instructions` require absolute paths (a relative `ROUTER.md` is not injected) |
 | 2026-10-27 | Added `## Routing (MCP first)` to all agent definitions (21) |
 | 2026-10-27 | New default agent `wawoo-auto` (`default_agent`). `install_global.py` idempotently generates `ROUTER.md`, registers absolute `instructions`, and sets `default_agent` |
 | 2026-10-28 | Added §4.1 "execution hygiene and convergence gates" |
 | 2026-10-28 | Added an **L1 trigger classifier** to intent routing; decomposed workflows into **phases** |
 | 2026-10-28 | Log-analysis improvements (§4.1 subagent delegation efficiency, read-only subagent efficiency, `security-reviewer` read-only bash subset, `memory_save` availability in `capabilities`, `self-improve` triggers, `scripts/kilo_snapshot_gc.sh`) |
-| 2026-10-28 | 3-tier language policy (§1); removed static routing triggers → learned + upstream; publication boundary as a skill + check; tests moved to non-public `internal/tests/`; public assets Englishized |
+| 2026-10-28 | 3-tier language policy (§1); removed static routing triggers → learned + upstream; publication boundary as a skill + check; tests moved out of the public tree; public assets Englishized |
 | 2026-10-29 | Reduced the public surface (process/design docs → non-public); source of truth = a private repo that generates the public repo via a publish allowlist. Docs re-synced to code (layout, change history) |

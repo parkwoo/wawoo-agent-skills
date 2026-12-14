@@ -191,9 +191,8 @@ def description_length_warnings() -> list[str]:
 def public_boundary_violations() -> list[str]:
     """Boundary check for the source -> publish model.
 
-    This repo is the private source of truth and tracks `internal/` by design; the
-    public repo is generated from `.publish-allowlist`. The boundary to enforce is
-    therefore that the allowlist never names an internal-only path.
+    Public trees must not contain internal-only paths. If a publish allowlist is
+    present, it must not name an internal-only path.
     """
     al = ROOT / ".publish-allowlist"
     if not al.exists():

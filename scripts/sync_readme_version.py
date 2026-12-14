@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 # 各 README の「現在版」行（semver のみ置換）
 README_PATTERNS: tuple[tuple[str, re.Pattern[str]], ...] = (
     ("README.md", re.compile(r"(Current:\s*\*\*)([0-9]+\.[0-9]+\.[0-9]+)(\*\*)")),
-    ("README.ja.md", re.compile(r"(現在:\s*\*\*)([0-9]+\.[0-9]+\.[0-9]+)(\*\*)")),
+    ("README.ja.md", re.compile(r"(現在[:：]\s*\*\*)([0-9]+\.[0-9]+\.[0-9]+)(\*\*)")),
     ("README.ko.md", re.compile(r"(현재:\s*\*\*)([0-9]+\.[0-9]+\.[0-9]+)(\*\*)")),
     ("README.zh-CN.md", re.compile(r"(当前版本：\*\*)([0-9]+\.[0-9]+\.[0-9]+)(\*\*)")),
 )

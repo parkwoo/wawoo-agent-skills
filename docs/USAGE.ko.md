@@ -108,7 +108,7 @@
 
 ### 1.2 워크플로 구조
 
-**12개 워크플로 목록은 [README「12개 워크플로」](../README.ko.md)에 있습니다.** 여기서는 구조만 설명합니다 — 각 워크플로에는:
+**15개 워크플로 목록은 [README「15개 워크플로」](../README.ko.md)에 있습니다.** 여기서는 구조만 설명합니다 — 각 워크플로에는:
 
 -   **단계(phase)**: 목표 / 담당 역할 / 사용하는 스킬 / `exit_criteria`; `workflow_get {name, phase}`로 단계별 확인.
 -   **게이트(gate)**: 승인, 증거, 실패 관찰; **검토 계열 워크플로는 읽기 전용**이며(구현 단계 없음).
@@ -272,7 +272,6 @@ claude mcp add wawoo-skills \
 
 ```bash
 python3 mcp/server.py          # 보통 클라이언트가 실행
-python3 scripts/e2e_flows.py   # 계약 / E2E 스모크
 ```
 
 자주 쓰는 도구: `capabilities`, `skill_search`, `skill_get`, `workflow_get`, `agent_get`, `memory_recall`, `memory_save`; 의도 라우팅: `interpret_intent` → `workflow_get` → … → `workflow_clear`; 하위 작업: `delegate_subtask`.
@@ -370,7 +369,6 @@ grep -A2 WAWOO_MEMORY_READONLY ~/.cursor/mcp.json
 ```bash
 python3 scripts/validate_assets.py    # 자산 검증(name=dir, 참조, 중복, JSON)
 python3 scripts/gen_capabilities.py   # 능력 목록 재생성(직접 편집 금지)
-python3 scripts/e2e_flows.py          # MCP 계약 / E2E 스모크
 ```
 
 <a id="s7"></a>

@@ -3,7 +3,7 @@
 
 Usage:
   python3 scripts/install_cursor_workspace.py
-  python3 scripts/install_cursor_workspace.py --workspace /home/git
+  python3 scripts/install_cursor_workspace.py --workspace /path/to/workspace
   python3 scripts/install_cursor_workspace.py --dry-run
 """
 from __future__ import annotations

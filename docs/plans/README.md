@@ -23,7 +23,5 @@ python3 scripts/plan_active.py docs/plans/ACTIVE.md
 python3 scripts/plan_l2_backlog.py docs/plans/BACKLOG.example.md
 python3 scripts/plan_l3_record.py docs/plans/RETRO.example.md
 python3 scripts/plan_content.py docs/plans/CONTENT.example.md
-python3 scripts/e2e_flows.py   # includes the L0–L3 simulation (same as CI)
-python3 scripts/cli_adapters_mock.py   # Kilo slash vs Cursor @file parity mock
-# Evidence logs (`internal/scripts/e2e/e2e_with_evidence.sh` → `docs/plans/evidence/`) are internal, maintainers only
+# Evidence logs are internal; keep them out of the public tree.
 ```

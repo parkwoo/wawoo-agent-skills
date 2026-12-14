@@ -87,7 +87,7 @@
 
 ### 1.2 工作流长什么样
 
-**12 条工作流的清单见 [README「12 条工作流」](../README.zh-CN.md)。** 这里只讲它们的结构——每条都有：
+**15 条工作流的清单见 [README「15 条工作流」](../README.zh-CN.md)。** 这里只讲它们的结构——每条都有：
 
 - **阶段（phase）**：目标 / 负责角色 / 用到的技能 / `exit_criteria`；用 `workflow_get {name, phase}` 可逐段查看。
 - **闸门（gate）**：批准、证据、失败观察；**审查类只读**（没有 implement 阶段）。
@@ -249,7 +249,6 @@ claude mcp add wawoo-skills \
 
 ```bash
 python3 mcp/server.py          # 一般由客户端拉起
-python3 scripts/e2e_flows.py   # 契约 / E2E 冒烟
 ```
 
 常用工具：`capabilities`、`skill_search`、`skill_get`、`workflow_get`、`agent_get`、`memory_recall`、`memory_save`；意图路由：`interpret_intent` → `workflow_get` → … → `workflow_clear`；子任务：`delegate_subtask`。
@@ -347,7 +346,6 @@ grep -A2 WAWOO_MEMORY_READONLY ~/.cursor/mcp.json
 ```bash
 python3 scripts/validate_assets.py    # 资产校验（name=dir、引用、重复、JSON）
 python3 scripts/gen_capabilities.py   # 重新生成能力清单（勿手改）
-python3 scripts/e2e_flows.py          # MCP 契约 / E2E 冒烟
 ```
 
 <a id="s7"></a>

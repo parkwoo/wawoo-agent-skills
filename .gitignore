@@ -25,11 +25,10 @@ _site/
 # MkDocs build output
 /site/
 
-# E2E 実行ログ（再実行で生成。手順は internal/docs/plans/E2E-WORKFLOW-COVERAGE.md）
+# E2E run logs (regenerated; not published)
 docs/plans/evidence/
 
 # kilo runtime
 .kilo/worktrees/
 
-# 内部物は本リポジトリ（非公開ソース）で追跡する。公開は publish（.publish-allowlist）で抽出する。
-# （旧: /internal/・キット SSOT・記憶を gitignore していたが、非公開ソース化に伴い追跡へ変更）
+.preview-site/

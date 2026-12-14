@@ -1,24 +1,35 @@
 ---
 name: publication-boundary
-description: Keep internal development materials out of the public tree of an open-source repo. Use when adding docs or scripts, or auditing what gets published. Defines what is public vs internal and how to check.
+description: Keep internal engineering material out of a public open-source tree. Use before publishing, adding files, or auditing what is public-facing.
 ---
 
 # Publication Boundary
 
-This repository is an open-source kit. Keep **only consumer-facing assets** in the public tree; keep **development-process materials** internal (not published).
+A public repository should contain **only the consumer-facing product**. Everything used to build, test, release, or operate it belongs in the internal repository.
 
-## Public vs internal
+## Public (consumer-facing)
 
-**Public** (published): `README.md`, `AGENTS.md`, `docs/USAGE.md`, `docs/INTENT-ROUTING.md`, `docs/VERSIONING.md`, templates (`docs/plans/*.example.md`, `docs/memory/{TEMPLATE,MEMORY-TOOLS,INDEX.example}.md`), `.kilo/`, `.cursor/`, `mcp/`, `scripts/` (kit tooling), `LICENSE(S)`, `NOTICE`, `SECURITY.md`, `CHANGELOG.md`, `VERSION`.
+- Install and usage documentation, README, license, notice, security policy, changelog, version.
+- The product itself: skills, agents, commands/workflows, MCP server, client configuration, install scripts.
+- Small, generic templates that help users adopt the product (without real project data).
+- One lightweight validation gate that contributors can run.
 
-**Internal** (not published — keep under `internal/`, git-ignored): research/analysis notes, audits (`*-AUDIT.md`), `RETRO-*`, `self-improve-*`, E2E evidence, publishing drafts, design/process docs (`METHODOLOGY.md`, `PROCESS-PHILOSOPHY.md`, `PUBLICATION.md`, `docs/README.md`, `design/INTENT-RECEIVER.md`), and this repo's own `docs/plans/ACTIVE.md` and `docs/memory/*` content.
+## Internal (do not publish)
+
+- QA/E2E suites, test fixtures, calibration/evaluation data, learned runtime data.
+- Release preflight, CI internals, deploy/publish pipelines, credentials or environment specifics.
+- Website build chain and site sources (if the site is built and deployed internally).
+- Method notes, audits, retros, process docs, pilots, and plans that contain real project data.
+- Any file that reveals internal names, hosts, tokens, evidence paths, or customer data.
 
 ## Check
 
-`python3 scripts/validate_assets.py` fails when internal dev materials are tracked in the public tree (see `INTERNAL_PUBLIC_PATTERNS`). Full policy: `internal/docs/PUBLICATION.md` (non-public).
+- Search for internal paths and script names before publishing.
+- Run the project's boundary/validation check if one exists.
+- If a public document must mention an internal practice, describe it generically (no paths, no commands, no evidence locations).
 
 ## Rules
 
-- Planning docs and tests stay internal / non-public.
-- Do not track `internal/`, `data/*.db`, the live `ACTIVE.md` / `CONTENT.md`, `docs/memory` content (templates excepted), audits, retros, or blog drafts.
-- Never commit secrets. Never redistribute unverified-license assets.
+- Never commit secrets or personal data.
+- Do not publish real `ACTIVE.md` / memory content; publish templates only.
+- When in doubt, keep it internal and add a generic public description instead.

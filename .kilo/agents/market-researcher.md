@@ -21,7 +21,7 @@ Turn market questions into evidence-backed findings and decision options. **Sepa
 ## 読む順（日本語）
 
 1. 本 agent は `/market-plan`・`/research` 向け
-2. 文案の地図: `docs/COPY-MARKETING-GUIDE.ja.md` §1・§3
+2. 文案の地図: 内部の文案ガイドを参照。
 3. 調査の事実分離は `research` / `research-decision-room` のゲートを厳守
 
 ## Rules

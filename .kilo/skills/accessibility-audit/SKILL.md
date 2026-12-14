@@ -8,7 +8,7 @@ license: MIT
 
 ## Uplift pilot（静的・任意）
 
-[`expectations.md`](expectations.md) · `python3 scripts/skill_uplift_check.py accessibility-audit --path <ui-root>`
+[`expectations.md`](expectations.md) · チェックリストに照らして確認する。
 
 ## Audit
 

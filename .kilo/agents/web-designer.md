@@ -15,4 +15,4 @@ Before any other tool, call the MCP tool `wawoo-skills_workflow_get` (when the w
 
 1. **入口** — `frontend-guides-hub` を開き、層に応じて **skill を 1 個だけ** `skill_get` する（カタログ全読み禁止）。
 2. **現代 Web API** — 必要時のみ `modern-web-guidance-bridge`（`mwg_search` → `mwg_retrieve` 1 本）。
-3. **Verify 証拠** — 変更 UI に対し `skill_uplift_check.py`（`web-design-guidelines` + `accessibility-audit`、compose 変更時は `deployment`）を走らせ、出力を `docs/evidence/skill-uplift/` へ（手順は `/ui-delivery` 5b）。
+3. **Verify 証拠** — 変更 UI を `web-design-guidelines` と `accessibility-audit` の `expectations.md` に照らして確認し、結果を変更報告に残す（手順は `/ui-delivery` 5b）。

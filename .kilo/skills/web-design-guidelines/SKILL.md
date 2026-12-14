@@ -35,13 +35,9 @@ Review files for compliance with Web Interface Guidelines.
 
 ## Uplift pilot
 
-Static acceptance checks: [`expectations.md`](expectations.md). Run:
+Static acceptance checks: [`expectations.md`](expectations.md). Record the checked items in the change/report.
 
-```bash
-python3 scripts/skill_uplift_check.py web-design-guidelines --path <file-or-dir>
-```
-
-See `docs/SKILL-UPLIFT-PILOT.ja.md`.
+See the internal uplift pilot notes.
 
 ## How It Works
 

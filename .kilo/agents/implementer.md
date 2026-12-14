@@ -17,4 +17,4 @@ Before changing code, open `how` (understand the subsystem) and apply `principle
 
 ## OSS boundary
 
-Before adding/editing assets in `/home/git/wawoo-skills` (public OSS), follow `wawoo-oss-boundary`: only generic, product-independent, English assets; private/project-specific ones go to `/home/git/workspace/skills`.
+Before adding/editing assets in the public repository, follow `publication-boundary`: only generic, product-independent, English assets; private/project-specific ones go to the internal repository.

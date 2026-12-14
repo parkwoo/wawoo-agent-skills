@@ -25,10 +25,8 @@
 - 複数ファイルに分かれたスタイルは未結合
 - Bootstrap 5 の `bootstrap.js` は本 pilot では対象外（`legacy_web_scan` は v3 系 URL のみ）
 
-## 検証コマンド
+## 検証
 
-```bash
-python3 scripts/skill_uplift_check.py web-design-guidelines --path <file-or-dir>
-```
+このチェックリストの各項目を確認し、結果を記録する。
 
-証拠: `docs/evidence/skill-uplift/` · 設計: `docs/SKILL-UPLIFT-PILOT.ja.md`
+証拠: 変更報告に記録 · 設計: 内部ノート

@@ -96,7 +96,7 @@ def render() -> str:
         "- **Cleanup**: after tests/runs stop with `docker compose ... down -v` etc. and confirm 0 leftovers via `docker ps`.",
         "- **Memory**: record at least one decision/constraint/gotcha at completion (in the kit, `memory_save`).",
         "- **Token hygiene**: use `grep -n`/`head`/`sed -n`; `/compact` long sessions. One step's output < 4KB.",
-        "- **Local verification**: before a PR/publish, run `validate_assets.py` (+ `e2e_flows.py` when applicable) and keep the result.",
+        "- **Local verification**: before a PR/publish, run `validate_assets.py` and keep the result.",
         "",
         "## Constraints",
         "",

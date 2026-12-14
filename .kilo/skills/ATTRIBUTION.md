@@ -1,28 +1,19 @@
-# スキル・エージェントの出典とライセンス
+# Skill and agent attribution
 
-`.kilo/skills`（109）・`.kilo/agents`（23）の由来。**流用・再配布時は各ライセンスを保持**する。
-ライセンス全文：`LICENSES/`。
+Origins and licenses for the public kit. Preserve the license files under `LICENSES/` when redistributing.
 
-## Skills
-| 由来 | 件数 | ライセンス | 備考 |
-|---|---|---|---|
-| **Skills For Real Engineers**（Matt Pocock） | 25 | **MIT** | `LICENSES/skills-for-real-engineers-MIT.txt`（`writing-fragments`/`writing-beats`/`writing-shape`/`teach` を含む） |
-| **Kilo 組み込み** | 16 | **MIT**（frontmatter に明記） | `accessibility-audit` 等 |
-| **OpenDesign** | 10 | **Apache-2.0** | `LICENSES/open-design-Apache-2.0.txt`（各 skill ディレクトリに `LICENSE.txt` + `NOTICE.txt`） |
-| **本リポジトリ** | 19 | **MIT**（Copyright (c) 2026 wawoo.jp） | `deployment`・`compliance-legal`・`privacy-review`・`changelog`・`memory`・`slides`・`screenshots-marketing`・`plan-md`・`language-policy`・`publication-boundary`・`science-writing`・`viral-hooks`・`fal-gen`・`context-compression`・`data-egress-guard`・`content-guardrail`・`git-identity`・`wawoo-oss-boundary`・`kiun-report-corpus`・`nextwave-catalog-bridge`・`modern-web-guidance-bridge`・`frontend-guides-hub`・`legacy-web-scan` |
+## Third-party origins
 
-## Agents
-| 由来 | 件数 | ライセンス | 備考 |
-|---|---|---|---|
-| **Kilo Marketplace** | 6 | **Apache-2.0**（NOTICE） | `frontend-specialist`・`docs-specialist`・`data`・`code-reviewer`・`code-skeptic`・`code-simplifier` |
-| **wawoo（本ブランド）** | 12 | 本リポジトリ（MIT） | delivery-lead 等 |
-| **本リポジトリ** | 5 | **MIT** | `market-researcher`・`compliance-reviewer`・`project-manager`・`wawoo-auto`・`kiun-corpus-auditor` |
+| Origin | License | Notes |
+|---|---|---|
+| Skills For Real Engineers (Matt Pocock) | MIT | See `LICENSES/` |
+| Kilo built-in | MIT | Declared in each skill's frontmatter |
+| OpenDesign | Apache-2.0 | `LICENSE.txt` + `NOTICE.txt` per skill |
+| pstack (Lauren Tan / Poteto) | MIT | Engineering-principles skills |
+| Kilo Marketplace | Apache-2.0 | See NOTICE |
 
-## 同梱していないもの
-- **Marketplace business 3 件**（`competitive-ads-extractor`・`lead-research-assistant`・`content-research-writer`）… `license: NOASSERTION`（**第三者**）
+## Notes
 
-> Marketplace business 3 件は第三者で**ライセンス未確認**のため本リポジトリに含めていない。
-
-## 注意
-- OpenDesign は **Apache-2.0**（LICENSE 保持）。Marketplace は **Apache-2.0**（NOTICE 帰属）。
-- 本リポジトリの新規スキル／エージェントは **MIT** とする（`LICENSE`、Copyright (c) 2026 **wawoo.jp**）。
+- Public catalog: `.kilo/CAPABILITIES.md`.
+- New public skills and agents are MIT (see `LICENSE`).
+- Do not redistribute assets whose license is unverified.

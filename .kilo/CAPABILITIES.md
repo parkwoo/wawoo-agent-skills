@@ -82,7 +82,7 @@
 | `privacy-review` | ✅ | 1.6KB | Review personal data (PII) flows, minimization, retention, masking, logging, and cross-border handling for a feature or service. … | `.kilo/skills/privacy-review/SKILL.md` |
 | `product-discovery` | ✅ | 1.1KB | Turn an ambiguous product or feature request into a scoped problem statement, user outcome, acceptance criteria, priorities, risk… | `.kilo/skills/product-discovery/SKILL.md` |
 | `prototype` | ✅ | 2.9KB | Build a throwaway prototype to answer a design question. Use when the user wants to sanity-check whether a state model or logic f… | `.kilo/skills/prototype/SKILL.md` |
-| `publication-boundary` | ✅ | 1.6KB | Keep internal development materials out of the public tree of an open-source repo. Use when adding docs or scripts, or auditing w… | `.kilo/skills/publication-boundary/SKILL.md` |
+| `publication-boundary` | ✅ | 1.7KB | Keep internal engineering material out of a public open-source tree. Use before publishing, adding files, or auditing what is pub… | `.kilo/skills/publication-boundary/SKILL.md` |
 | `recall` | ✅ | 6.1KB | "Reconstruct your recent working context from your own chat history, live state, and the shared record (user reports, prior fixes… | `.kilo/skills/recall/SKILL.md` |
 | `reference-design-contract` | ✅ | 5.3KB | Turn vague taste, screenshots, URLs, product notes, or "make it feel like this" references into a grounded DESIGN.md plus an impl… | `.kilo/skills/reference-design-contract/SKILL.md` |
 | `reflect` | ✅ | 6.0KB | Spawn three parallel review subagents over the active transcript, surface learnings, and route each to a concrete edit on an exis… | `.kilo/skills/reflect/SKILL.md` |
@@ -101,7 +101,7 @@
 | `to-tickets` | ⚠️ issue tracker (setup-matt-pocock-skills) | 5.7KB | Break a plan, spec, or the current conversation into a set of tracer-bullet tickets, each declaring its blocking edges, published… | `.kilo/skills/to-tickets/SKILL.md` |
 | `triage` | ⚠️ issue tracker (setup-matt-pocock-skills) | 6.4KB | Move issues and external PRs through a state machine of triage roles, categorise, verify, grill if needed, and write agent-ready … | `.kilo/skills/triage/SKILL.md` |
 | `wayfinder` | ✅ | 0.9KB | Plan a huge chunk of work (more than one agent session can hold) as a shared map of decision tickets on your issue tracker, and r… | `.kilo/skills/wayfinder/SKILL.md` |
-| `web-design-guidelines` | ✅ | 2.6KB | Review UI code for Web Interface Guidelines compliance by the Vercel engineering team. Covers layout, typography, color, motion, … | `.kilo/skills/web-design-guidelines/SKILL.md` |
+| `web-design-guidelines` | ✅ | 2.5KB | Review UI code for Web Interface Guidelines compliance by the Vercel engineering team. Covers layout, typography, color, motion, … | `.kilo/skills/web-design-guidelines/SKILL.md` |
 | `web-experience-design` | ✅ | 3.5KB | Design, implement, audit, and hand off web interfaces with evidence for user tasks, visual hierarchy, responsive behavior, access… | `.kilo/skills/web-experience-design/SKILL.md` |
 | `why` | ✅ | 8.9KB | "Use for 'why does X work this way', 'why we picked Y', design rationale, regressions, postmortems, or data-backed thresholds. Di… | `.kilo/skills/why/SKILL.md` |
 | `writing-for-agents` | ✅ | 0.5KB | Writing documents for agents. Use when creating or editing skills, or modifying AGENTS.md or CLAUDE.md. | `.kilo/skills/writing-for-agents/SKILL.md` |
@@ -135,11 +135,12 @@
 | `wawoo-auto` | Default entry agent. Routes non-trivial requests to a wawoo workflow via MCP before any other tool, then executes that workflow. … | `.kilo/agents/wawoo-auto.md` |
 | `web-designer` | Designs and implements accessible responsive web interfaces, then audits rendered behavior before handoff. | `.kilo/agents/web-designer.md` |
 
-## Workflows（15）
+## Workflows（16）
 
 | name | description | path |
 |---|---|---|
 | `/compliance-review` | Legal / privacy / security gate (compliance-legal → privacy-review → security-review → release-readiness) | `.kilo/commands/compliance-review.md` |
+| `/content-delivery-lite` | L1 knowledge delivery — books, long docs, reports via CONTENT.md state machine (not code implement). | `.kilo/commands/content-delivery-lite.md` |
 | `/deck` | Proposal / planning deck (Markdown/HTML by default; pptx optional). Not part of the standard development flow. | `.kilo/commands/deck.md` |
 | `/delivery-lite` | Lightweight delivery — SSOT plan file state machine, minimal ceremony (L0–L1). Default for single-feature requests without full f… | `.kilo/commands/delivery-lite.md` |
 | `/design-review` | UI design review (design-review → web-design-guidelines → accessibility-audit) | `.kilo/commands/design-review.md` |

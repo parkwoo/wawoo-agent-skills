@@ -232,7 +232,7 @@ def verify() -> bool:
             log(False, f"mcp smoke failed to run: {exc}")
             ok = False
     else:
-        log(True, "mcp smoke: skipped (internal/tests not present)")
+        log(True, "mcp smoke: skipped (optional test suite not present)")
     return ok
 
 

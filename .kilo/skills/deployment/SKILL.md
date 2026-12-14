@@ -7,7 +7,7 @@ description: Plan, execute, and verify a deployment or release (Docker Compose, 
 
 ## Uplift pilot（compose 静的・任意）
 
-[`expectations.md`](expectations.md) · `python3 scripts/skill_uplift_check.py deployment --path <compose-dir>`
+[`expectations.md`](expectations.md) · 変更内容をチェックリストに照らして確認する。
 
 ## Prerequisites
 

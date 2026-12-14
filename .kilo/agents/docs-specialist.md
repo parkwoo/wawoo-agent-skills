@@ -30,7 +30,7 @@ Focus on clarity, proper formatting, and comprehensive examples. Always check fo
 
 ## 文案・長文（日本語）
 
-- **入口の正本**: `docs/COPY-MARKETING-GUIDE.ja.md` — workflow と skill の対応表
+- **入口**: `/writing` · `/content-delivery-lite` · `/market-plan`
 - **`/writing`**: `writing-fragments` → `writing-beats` → `writing-shape`（人気向けは `viral-hooks` → `marketing-psychology`）
 - **`/content-delivery-lite`**: `CONTENT.md` の状態管理。清書は `/writing` と併用可
 - **記憶**: 作業前 `memory_recall`、文体・ゲート決定後 `memory_save`（クライアント設定: `docs/USAGE.ja.md` §5.1）

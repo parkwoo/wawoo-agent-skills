@@ -2,7 +2,6 @@
 
 [English](USAGE.md) · [日本語](USAGE.ja.md)
 
-**Short guides (4 languages):** [English](GUIDES.md) · [日本語](GUIDES.ja.md) · [简体中文](GUIDES.zh-CN.md) · [한국어](GUIDES.ko.md)
 
 ## 0. Prerequisites
 
@@ -99,18 +98,17 @@ Apply the steps in @.kilo/commands/<name>.md.
 
 ```bash
 python3 mcp/server.py        # stdio (the client usually launches it)
-python3 scripts/e2e_flows.py   # public smoke (contract/E2E)
 ```
 **Catalog tools**: `capabilities`, `skill_search`, `skill_get`, `workflow_get`, `agent_get`, `memory_recall`, `memory_save`, `evidence_check`.
 
 **Intent routing** (optional but recommended): `interpret_intent` → `workflow_get` → … → `workflow_clear`. Subtasks: `delegate_subtask`.
 
-- Public guide: **[docs/INTENT-ROUTING.md](INTENT-ROUTING.md)** (L0–L3, score JSON, tool gate)
+- Routing reference: **`AGENTS.md` §4** (ceremony levels, tool gate)
 - Implementation / resident receiver: `mcp/README.md`
 
 ## 5. Call order
 
-1. Choose the **Workflow** (entry). For ambiguous requests, use MCP **`interpret_intent`** to pick from the 16 workflows ([INTENT-ROUTING.md](INTENT-ROUTING.md)). When you can be explicit, use **`/delivery-lite`** (`docs/plans/ACTIVE.md` is the progress SSOT). Ceremony levels (L0–L3): see `AGENTS.md` §3 (distinct from the route layers `L0–L3` in `INTENT-ROUTING.md`).
+1. Choose the **Workflow** (entry). For ambiguous requests, use MCP **`interpret_intent`** to pick from the 15 workflows (see `AGENTS.md` §4). When you can be explicit, use **`/delivery-lite`** (`docs/plans/ACTIVE.md` is the progress SSOT). Ceremony levels (L0–L3): see `AGENTS.md` §3.
 2. Select candidates via the **catalog / MCP** (do not read everything).
 3. Open only the **Skills** you need.
 4. Follow the workflow's **output schema** and **gates** (approval, evidence).
@@ -118,7 +116,6 @@ python3 scripts/e2e_flows.py   # public smoke (contract/E2E)
 
 ## 5.1 Memory: recall, save, and how to configure clients
 
-> **Standalone (4 languages):** [English](MEMORY-CLIENT-GUIDE.md) · [日本語](MEMORY-CLIENT-GUIDE.ja.md) · [简体中文](MEMORY-CLIENT-GUIDE.zh-CN.md) · [한국어](MEMORY-CLIENT-GUIDE.ko.md)
 
 ### What the tools do
 
@@ -173,7 +170,7 @@ Then restart the client and call `memory_save` once in a test session — or con
 
 ### Workflow limits (independent of this flag)
 
-Some workflows **forbid** `memory_save` via the tool gate even when `READONLY=0` (e.g. `compliance-review`). See `docs/INTENT-ROUTING.md`.
+Some workflows **forbid** `memory_save` via the tool gate even when `READONLY=0` (e.g. `compliance-review`). See `AGENTS.md` §4.
 
 ### Related
 
@@ -196,25 +193,12 @@ Token/cost hygiene when adding skills. Pair with `AGENTS.md` §8 and `validate_a
 | 1 | Entry `SKILL.md` = steps + gates; heavy text in `references/` | New owned skills: **>4KB requires `references/`** (`skill_budget_warnings`) |
 | 2 | **Curate** Cursor native skills (15–30 common); rest via **MCP `skill_get`** | `install_cursor_workspace.py` = MCP only. Full symlink = optional `install_cursor_global.py` — see `scripts/cursor-skills-curated.example.txt` |
 | 3 | One-line `description`, **~160 chars** | `CAPABILITIES.md` truncates at 130; long descriptions inflate Cursor `available_skills` |
-| 4 | Internal-only → `internal/skills` or workspace-only | `publication-boundary` skill |
+| 4 | Internal-only → keep in the internal repository | `publication-boundary` skill |
 | 5 | Long sessions: `compress_context`, `/compact`, `memory_save` | One session = one artifact (`AGENTS.md` §4.1) |
 | 6 | Watch | `validate_assets` 4KB WARN; in production check **cache_read** and **reads <4KB/turn** first |
 
 **Workflow vs skill**: Workflows (`.kilo/commands/`) own gates and output shape. Skills are **phase procedures** inside them (e.g. `/writing` → `writing-beats` → `writing-shape`; `/research` → `research-decision-room`). Prefer `references/` over turning a long skill into a workflow.
 
-### 6.2 Uplift pilot (P0–P3)
-
-| Phase | Deliverable |
-|-------|-------------|
-| P0 | `modern-web-guidance-bridge`, MCP `mwg_*`, `scripts/mwg_bridge.py` |
-| P1 | `web-design-guidelines/expectations.md`, `scripts/skill_uplift_check.py` |
-| P1.1 | `accessibility-audit` / `deployment` expectations, checker, `/ui-delivery` step **5b** |
-| P1b | `internal/skill-uplift-ab/`, `scripts/skill_uplift_ab.py` (Playwright A/B) |
-| P1.5 | `frontend-guides-hub` |
-| P2 | Rules in `docs/SKILL-UPLIFT-PILOT.md` |
-| P3 | `legacy-web-scan`, `scripts/legacy_web_scan.py` |
-
-Prune when unguided success ~90%; fix guides on low uplift; evidence under `docs/evidence/skill-uplift/`.
 
 ## 7. Skills needing prerequisites (3)
 
@@ -226,6 +210,5 @@ Listed in `scripts/readiness.json`.
 ```bash
 python3 scripts/validate_assets.py
 python3 scripts/gen_capabilities.py
-python3 scripts/e2e_flows.py
 ```
-Versioning: `docs/VERSIONING.md`.
+Versioning: `AGENTS.md` §10.

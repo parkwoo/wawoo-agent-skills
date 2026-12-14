@@ -4,7 +4,7 @@
       "command": "python3",
       "args": ["mcp/server.py"],
       "env": {
-        "WAWOO_SKILLS_ROOT": "/home/git/wawoo-skills",
+        "WAWOO_SKILLS_ROOT": "/path/to/wawoo-agent-skills",
         "WAWOO_MEMORY_READONLY": "1"
       }
     }

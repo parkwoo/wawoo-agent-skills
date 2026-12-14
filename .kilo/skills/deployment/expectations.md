@@ -14,6 +14,4 @@ Docker Compose / compose YAML の静的チェック。シークレットのコ�
 
 ## 検証
 
-```bash
-python3 scripts/skill_uplift_check.py deployment --path <repo-or-compose-dir>
-```
+このチェックリストの各項目を確認し、結果を記録する。

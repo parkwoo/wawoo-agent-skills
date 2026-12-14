@@ -6,7 +6,7 @@ replay: safe
 
 # Writing（記事・コラム・台本の下書き）
 
-**目標**: 素材を失わず **探索 → 構成 → 清書** の三段で仕上げる。全体の地図は `docs/COPY-MARKETING-GUIDE.ja.md`。
+**目標**: 素材を失わず **探索 → 構成 → 清書** の三段で仕上げる。全体の地図は内部の文案ガイドを参照。
 
 > 入口: `/writing` · 手順の正本: 本 command · 三 skill は MIT（`ATTRIBUTION.md`）
 
@@ -41,4 +41,4 @@ replay: safe
 
 ## 関連
 
-- `docs/COPY-MARKETING-GUIDE.ja.md` · `/content-delivery-lite` · `writing-for-agents`（skill 文書用）
+- `/content-delivery-lite` · `writing-for-agents`（skill 文書用）

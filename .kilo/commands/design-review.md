@@ -15,4 +15,4 @@ replay: safe
 
 ## Scope
 
-- Consistency between the admin UI (`docs/design/30-ADMIN-DESIGN.md`) and the API spec (`docs/design/12-API-SPEC.md`).
+- Consistency between the UI and the API contract.

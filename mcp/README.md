@@ -6,7 +6,7 @@ Provides skills / agents / workflows / memory / evidence and **intent routing** 
 
 - Implementation: `mcp/server.py` (**stdlib only**)
 - Transport: **stdio / JSON-RPC 2.0** (newline-delimited)
-- Public guide (intent routing): **[docs/INTENT-ROUTING.md](../docs/INTENT-ROUTING.md)**
+- Public guide (intent routing): **`AGENTS.md` §4**
 
 ## Tools
 
@@ -54,7 +54,7 @@ Once a `schedule` is fixed, the **MCP tool gate** activates and tools outside `m
 3. Split subtasks → `delegate_subtask` → run in parallel upstream.
 4. Finish → `workflow_clear`.
 
-Details: [docs/INTENT-ROUTING.md](../docs/INTENT-ROUTING.md).
+Details: `AGENTS.md` §4.
 
 ## Configuration
 
@@ -97,7 +97,6 @@ Details: [docs/INTENT-ROUTING.md](../docs/INTENT-ROUTING.md).
 
 ```bash
 python3 mcp/server.py
-python3 scripts/e2e_flows.py   # public MCP contract/E2E (unit tests are in internal/tests, non-public)
 ```
 
 ## Security

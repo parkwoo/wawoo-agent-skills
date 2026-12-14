@@ -16,6 +16,4 @@
 
 ## 検証
 
-```bash
-python3 scripts/skill_uplift_check.py accessibility-audit --path <ui-root>
-```
+このチェックリストの各項目を確認し、結果を記録する。

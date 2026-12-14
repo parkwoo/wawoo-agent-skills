@@ -2,7 +2,7 @@
 """Fail if writing/marketing assets appear in the public programming-only kit.
 
 The marker `.public-programming-only` at the repo root enables this check.
-The internal source (workspace/skills) legitimately has these assets; without
+The internal source repository legitimately has these assets; without
 the marker this script simply skips.
 """
 
@@ -60,7 +60,7 @@ def main() -> int:
         for item in bad:
             print(f"  - {item}", file=sys.stderr)
         print(
-            "Move them to the internal source (workspace/skills). See CONTRIBUTING.md.",
+            "Move them to the internal source repository. See CONTRIBUTING.md.",
             file=sys.stderr,
         )
         return 1

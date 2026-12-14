@@ -1,4 +1,4 @@
-"""Uplift pilot SSOT — shared by validate_assets and skill_uplift_check."""
+"""Uplift pilot SSOT — shared by validate_assets."""
 
 from __future__ import annotations
 

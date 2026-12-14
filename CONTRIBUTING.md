@@ -16,7 +16,7 @@ Read the [README](README.md) for what the kit does and how it is organized.
 
 | Location | Role | Who reads it |
 |---|---|---|
-| Internal source (`workspace/skills`) | **Source of truth**: all skills / agents / workflows | Your local MCP (`WAWOO_SKILLS_ROOT`) |
+| Internal source repository | **Source of truth**: all skills / agents / workflows | Your local MCP (`WAWOO_SKILLS_ROOT`) |
 | This repository | **Published output**: programming-focused assets only | GitHub and readers |
 | `~/.config/kilo/` | Global install mirror (`install_global.py`) | Kilo |
 
@@ -83,13 +83,12 @@ Run these before opening a PR and paste the results:
 ```bash
 python3 scripts/validate_assets.py    # asset checks (name=dir, refs, duplicates, JSON)
 python3 scripts/gen_capabilities.py   # regenerate the catalog (do not hand-edit it)
-python3 scripts/e2e_flows.py          # MCP contract / E2E smoke
 python3 scripts/check_public_boundary.py   # programming-only boundary
 ```
 
 - If `gen_capabilities.py` changes `.kilo/CAPABILITIES.md`, commit it with your change.
 - If you added a third-party asset, update `.kilo/skills/ATTRIBUTION.md` and `LICENSES/`; unverified-license assets are not accepted.
-- Bump `VERSION` and update `CHANGELOG.md` only when asked; then run `./scripts/release_preflight.sh` before tagging (CI checks READMEs match `VERSION`).
+- Bump `VERSION` and update `CHANGELOG.md` only when asked; then run `python3 scripts/sync_readme_version.py` before tagging (CI checks READMEs match `VERSION`).
 
 ## Security
 
